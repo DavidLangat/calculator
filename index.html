@@ -1,74 +1,175 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    <title>calculator</title>
-    <meta charset="UTF-8" />
-    <link rel="stylesheet" href="./src/styles.css" />
-  </head>
-  <body>
-    <div id="Calculator">
-      <table border="1">
-        <tr>
-          <td><input type="button" value="c" onclick="clr()" aria-label="Clear" /></td>
-          <td colspan="3"><input type="text" id="dis" aria-label="Calculator display" readonly /></td>
-        </tr>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modern Calculator</title>
+  <link rel="stylesheet" href="./src/styles.css" />
+</head>
+<body>
+  <div class="calculator-container">
+    <div class="calculator">
+      <div class="display">
+        <div class="previous" id="prev-dis" aria-live="polite"></div>
+        <div class="current" id="dis" aria-live="polite">0</div>
+      </div>
+      <div class="buttons">
+        <button class="btn func" onclick="clr()" aria-label="Clear">C</button>
+        <button class="btn func" onclick="toggleSign()" aria-label="Toggle Sign">±</button>
+        <button class="btn func" onclick="percentage()" aria-label="Percentage">%</button>
+        <button class="btn op" onclick="setOp('/')" aria-label="Divide">÷</button>
 
-        <tr></tr>
+        <button class="btn num" onclick="disp('7')">7</button>
+        <button class="btn num" onclick="disp('8')">8</button>
+        <button class="btn num" onclick="disp('9')">9</button>
+        <button class="btn op" onclick="setOp('*')" aria-label="Multiply">×</button>
 
-        <tr>
-          <td><input type="button" value="+" onclick="disp('+')" aria-label="Add" /></td>
+        <button class="btn num" onclick="disp('4')">4</button>
+        <button class="btn num" onclick="disp('5')">5</button>
+        <button class="btn num" onclick="disp('6')">6</button>
+        <button class="btn op" onclick="setOp('-')" aria-label="Subtract">−</button>
 
-          <td><input type="button" value="1" onclick="disp('1')" /></td>
+        <button class="btn num" onclick="disp('1')">1</button>
+        <button class="btn num" onclick="disp('2')">2</button>
+        <button class="btn num" onclick="disp('3')">3</button>
+        <button class="btn op" onclick="setOp('+')" aria-label="Add">+</button>
 
-          <td><input type="button" value="2" onclick="disp('2')" /></td>
-          <td><input type="button" value="3" onclick="disp('3')" /></td>
-        </tr>
-        <tr></tr>
-
-        <tr>
-          <td><input type="button" value="-" onclick="disp('-')" aria-label="Subtract" /></td>
-          <td><input type="button" value="4" onclick="disp('4')" /></td>
-          <td><input type="button" value="5" onclick="disp('5')" /></td>
-          <td><input type="button" value="6" onclick="disp('6')" /></td>
-        </tr>
-
-        <tr></tr>
-        <tr>
-          <td><input type="button" value="*" onclick="disp('*')" aria-label="Multiply" /></td>
-          <td><input type="button" value="7" onclick="disp('7')" /></td>
-          <td><input type="button" value="8" onclick="disp('8')" /></td>
-          <td><input type="button" value="9" onclick="disp('9')" /></td>
-        </tr>
-
-        <tr></tr>
-        <tr>
-          <td><input type="button" value="/" onclick="disp('/')" aria-label="Divide" /></td>
-          <td><input type="button" value="." onclick="disp('.')" aria-label="Decimal" /></td>
-          <td><input type="button" value="0" onclick="disp('0')" /></td>
-          <td><input type="button" value="=" onclick="solve()" aria-label="Equals" /></td>
-        </tr>
-
-        <tr></tr>
-      </table>
+        <button class="btn num double" onclick="disp('0')">0</button>
+        <button class="btn num" onclick="disp('.')">.</button>
+        <button class="btn equal" onclick="solve()" aria-label="Equals">=</button>
+      </div>
     </div>
-    <!-- we will use tables is that okay .. then later we will use form //ooh nimekuelewa sa tueke buttons kwa table ama// yes //form nayo ni ya nini? i ment tucreate na table pekeyake then tucreate na form pekeyake tuone diff//ooh okay -->
-    <!-- there was an error that the solve and the clr function is not defined .. we can try solving that first //okay-->
-    <script>
-      function solve() {
-        // this function is for doing the arithmetic calculation when the "=" key is pressed.//okay//next line//
-        let a = document.getElementById("dis").value; // in this line we let a to pick the value entered in "dis" id on our html//is this understood//so the value at the end is so that is can display the actual value?//yes when you use Value keywork . its means that that value will be assigned to specified id in html//ooh okay next line//okay
-        let b = eval(a); // in this line, the keyword eval checks the value in a and see if theres any arithmetic symbol, if yes. it does the calculation depending on the symbol//Oooh i have understood//okay lets proceed to the next line//okay
-        document.getElementById("dis").value = b; // this is the result it print values in b to the elementID dis//Okay that is clear//okay lets proceed to the next line
-      }
-      function disp(val) {
-        // this displays thevalue in every element with the function disp in our html code to the dis id//ooh so that the values can be visible in the  calc?/yeah//lemme explain more on the next line//okay
-        document.getElementById("dis").value += val; //now the symbol "+= val" picks the valur from every button called to this function and "+=" is used so that if more than one button is pressed the values in dis will not be overwritten//ooh and how have this functions been called?so that they can work//in every button theres a function "onclick="disp()""//i guess nimepata your point sikuwa nimeona hapoo kwa buttons//okay hope its now clear////🙂//okay lets proceed😀
-      } // clr imekubali kuwork already//you mean calc ishaanza kufunction// not yet what's working ryna ni ya clear//ooh nimeona// okayy lets work on solve.//sawasawa let me do some research first// okay// ishakubali kufanya .. i had written val instade of value//the calc ama //hiyo function //ya solooveh //by the way its working  and i dont even know what happenned lol// lemme expain//yes please lets start from the fast line of js.. follow me
+  </div>
 
-      function clr() {
-        //this function is to clear values entered in "dis "< id
-        document.getElementById("dis").value = "";
+  <script>
+    let currentInput = "0";
+    let previousInput = "";
+    let operation = null;
+    let shouldResetScreen = false;
+
+    const display = document.getElementById("dis");
+    const prevDisplay = document.getElementById("prev-dis");
+
+    function updateDisplay() {
+      // Automatic scaling for long numbers
+      if (currentInput.length > 10) {
+        display.style.fontSize = "2rem";
+      } else if (currentInput.length > 7) {
+        display.style.fontSize = "2.5rem";
+      } else {
+        display.style.fontSize = "3.5rem";
       }
-    </script>
-  </body>
+
+      display.textContent = currentInput;
+      if (operation != null) {
+        prevDisplay.textContent = `${previousInput} ${getOpSymbol(operation)}`;
+      } else {
+        prevDisplay.textContent = previousInput;
+      }
+    }
+
+    function getOpSymbol(op) {
+      if (op === '*') return '×';
+      if (op === '/') return '÷';
+      if (op === '-') return '−';
+      if (op === '+') return '+';
+      return op;
+    }
+
+    function clr() {
+      currentInput = "0";
+      previousInput = "";
+      operation = null;
+      updateDisplay();
+    }
+
+    function disp(val) {
+      if (currentInput === "0" && val !== ".") {
+        currentInput = val;
+      } else if (shouldResetScreen) {
+        currentInput = val;
+        shouldResetScreen = false;
+      } else {
+        if (val === "." && currentInput.includes(".")) return;
+        currentInput += val;
+      }
+      updateDisplay();
+    }
+
+    function setOp(op) {
+      if (operation !== null) solve();
+      previousInput = currentInput;
+      operation = op;
+      shouldResetScreen = true;
+      updateDisplay();
+    }
+
+    function solve() {
+      if (operation === null || shouldResetScreen) return;
+
+      let a = parseFloat(previousInput);
+      let b = parseFloat(currentInput);
+      let result = 0;
+
+      switch(operation) {
+        case '+': result = a + b; break;
+        case '-': result = a - b; break;
+        case '*': result = a * b; break;
+        case '/':
+          if (b === 0) {
+            currentInput = "Error";
+            previousInput = "";
+            operation = null;
+            updateDisplay();
+            shouldResetScreen = true;
+            return;
+          }
+          result = a / b;
+          break;
+      }
+
+      let historyStr = `${previousInput} ${getOpSymbol(operation)} ${currentInput} =`;
+
+      currentInput = result.toString();
+      // Handle precision issues
+      if (currentInput.length > 12 && currentInput.includes('.')) {
+        currentInput = parseFloat(result.toPrecision(12)).toString();
+      }
+
+      operation = null;
+      previousInput = historyStr;
+      shouldResetScreen = true;
+      updateDisplay();
+    }
+
+    function toggleSign() {
+      if (currentInput === "0" || currentInput === "Error") return;
+      if (currentInput.startsWith("-")) {
+        currentInput = currentInput.slice(1);
+      } else {
+        currentInput = "-" + currentInput;
+      }
+      updateDisplay();
+    }
+
+    function percentage() {
+      if (currentInput === "Error") return;
+      currentInput = (parseFloat(currentInput) / 100).toString();
+      updateDisplay();
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key >= 0 && e.key <= 9) disp(e.key);
+      if (e.key === '.') disp('.');
+      if (e.key === '=' || e.key === 'Enter') { e.preventDefault(); solve(); }
+      if (e.key === 'Backspace') {
+        if (currentInput.length > 1) currentInput = currentInput.slice(0, -1);
+        else currentInput = "0";
+        updateDisplay();
+      }
+      if (e.key === 'Escape') clr();
+      if (e.key === '+' || e.key === '-' || e.key === '*' || e.key === '/') setOp(e.key);
+    });
+  </script>
+</body>
 </html>
