@@ -1,0 +1,3 @@
+## 2024-05-18 - Calculator Input Accessibility
+**Learning:** Text input fields used purely as displays (like in calculators) can trigger annoying mobile keyboards on phones and lack context for screen readers. Short operator symbols (+, -, *, /) can be ambiguous to some screen readers without explicit ARIA labels.
+**Action:** Added `readonly` and an `aria-label` to the display text input to prevent mobile keyboard popups and provide screen reader context. Added explicit `aria-label`s to math operator buttons (+, -, *, /, c, =, .) so screen readers pronounce them properly as words like "Add", "Subtract", "Multiply", "Divide", "Clear", "Equals", "Decimal".
